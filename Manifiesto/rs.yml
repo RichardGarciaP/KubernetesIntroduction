@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rsapp
+  labels:
+    app: labelapp
+spec:
+  # modify replicas according to your case
+  replicas: 3
+  selector:
+    matchLabels:
+      app: labelapp
+  template:
+    metadata:
+      labels:
+        app: labelapp
+    spec:
+      containers:
+      - name: containerapp
+        image: polyglotstudy/kubernetesapp:v2
+        env:
+        - name: APP_ENV
+          value: "KUBERNETES"
+        - name: PORT
+          value: "8080"
+        ports:
+          - containerPort: 8080
+

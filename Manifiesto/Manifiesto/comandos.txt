@@ -1,0 +1,30 @@
+npm init
+npm i express
+npm i dotenv
+node .\index.js
+
+docker login
+docker ps
+docker images
+
+
+docker build -t polyglotstudy/kubernetesapp .
+docker push polyglotstudy/kubernetesapp
+docker tag polyglotstudy/kubernetesapp polyglotstudy/kubernetesapp:v2
+
+docker rmi -f polyglotstudy/kubernetesapp
+docker rm -f container-kubernetesapp
+docker run --name container-kubernetesapp -p 4000:8080 -e APP_ENV="DOCKER" -e PORT=8080 -d  polyglotstudy/kubernetesapp
+docker logs container-kubernetesapp
+
+kubectl config current-context
+
+kubectl get all
+kubectl describe po deployapp-6f8bbd776f-v6dcn
+
+kubectl port-forward podapp 5000:8080
+kubectl logs podapp
+
+kubectl apply -f .\deploy.yml
+kubectl delete -f .\deploy.yml
+kubectl apply -f .\service.yml
